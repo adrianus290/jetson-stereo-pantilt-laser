@@ -133,9 +133,9 @@ flowchart LR
 
 ### Dokumentasi Arsitektur Fisik Jetson nano
 
-| (jetson-stereo-pantilt-laser\docs\image\foto arsitektur jetson_1.jpeg) |
-| (jetson-stereo-pantilt-laser\docs\image\foto arsitektur jetson_2.jpeg)  |
-| (jetson-stereo-pantilt-laser\docs\image\foto arsitektur jetson_3.jpeg) |
+| Arsitektur Jetson 1 | Arsitektur Jetson 2 | Arsitektur Jetson 3 |
+| :---: | :---: | :---: |
+| ![Arsitektur Jetson gambar 1](docs/image/foto%20arsitektur%20jetson_1.jpeg) | ![Arsitektur Jetson gambar 2](docs/image/foto%20arsitektur%20jetson_2.jpeg) | ![Arsitektur Jetson gambar 3](docs/image/foto%20arsitektur%20jetson_3.jpeg) |
 
 ---
 
