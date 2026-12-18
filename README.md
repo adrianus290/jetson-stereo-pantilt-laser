@@ -131,10 +131,12 @@ flowchart LR
      - Program dihentikan (`Q` / `SIGINT` / `SIGTERM`), atau
      - *Watchdog* Arduino Uno (`WATCHDOG_MS = 1500 ms`) tidak menerima perintah baru → servo kembali ke posisi tengah `(90°, 90°)` dan laser dimatikan (`LOW`).
 
-### Dokumentasi Arsitektur
+### Dokumentasi Arsitektur Fisik Jetson nano
 | Diagram Arsitektur Sistem | Konfigurasi Mekanik Kamera & Pan-Tilt |
 | :---: | :---: |
-| ![Arsitektur Sistem](docs/images/arsitektur_sistem.png) |
+| ![Arsitektur Sistem](docs/image/foto arsitektur jetson_1.jpeg) |
+| ![Arsitektur Sistem](docs/image/foto arsitektur jetson_2.jpeg) |
+| ![Arsitektur Sistem](docs/image/foto arsitektur jetson_3.jpeg) |
 
 ---
 
@@ -228,7 +230,7 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
   - **Estimasi Jarak Stereo (cm)** & **Error Absolut (cm)** = $|Z_{estimasi} - Z_{aktual}|$
   - **Pointing Error (cm)** = jarak antara titik sinar laser/LED pointer dan pusat target pada permukaan target
   - **Success Rate (%)** = persentase percobaan ketika titik pointer tepat berada di dalam area target (syarat keberhasilan `>= 80%`)
-  - **Waktu Respons (ms)** = waktu sejak target terdeteksi hingga perintah dikirim / pointer mencapai posisi tujuan (tercatat pada kolom `response_ms` di `results/pengujian_uas_log.csv`)
+  - **Waktu Respons (ms)** = waktu sejak target terdeteksi hingga perintah dikirim / pointer mencapai posisi tujuan.
 
 ---
 
@@ -250,8 +252,8 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 #### 2. Posisi Vertikal (Atas & Bawah)
 | Posisi Vertikal | File Foto | Target | Koordinat 3D `(X, Y, Z)` (m) | Estimasi Jarak (cm) | Disparity (px) | Pan / Tilt (°) | Pointer | Waktu Respons (ms) | Status & Keterangan (Label Monitor) |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| Atas | `atas.jpeg` | `HIJAU` (`AUTO`) | `(-1.434, +0.716, 0.498)` | 99.7 | 123.4 | `107.8` / `89.2` | `ON` | 240.7 | `TRACKING (DEPTH INVALID)` — posisi atas (`Tilt=89.2°`), laser mengenai target |
-| Bawah | `bawah.jpeg` | `HIJAU` (`AUTO`) | `(-7.667, -0.892, 0.767)` | 153.5 | 80.1 | `81.2` / `101.4` | `ON` | 288.0 | `TRACKING & POINTING` — posisi bawah (`Tilt=101.4°`), laser mengenai target |
+| Atas | `atas.jpeg` | `HIJAU`  | `(-1.434, +0.716, 0.498)` | 99.7 | 123.4 | `107.8` / `89.2` | `ON` | 240.7 | `TRACKING (DEPTH INVALID)` — posisi atas (`Tilt=89.2°`), laser mengenai target |
+| Bawah | `bawah.jpeg` | `HIJAU`  | `(-7.667, -0.892, 0.767)` | 153.5 | 80.1 | `81.2` / `101.4` | `ON` | 288.0 | `TRACKING & POINTING` — posisi bawah (`Tilt=101.4°`), laser mengenai target |
 
 **Ringkasan Rata-rata Pengukuran (dari Label Monitor):**
 - Rata-rata Error Estimasi Jarak (30 cm / 60 cm / 100 cm): `77.7 cm / 30.1 cm / 19.6 cm`
@@ -286,8 +288,14 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 ---
 
 ### D. Video Demonstrasi Pengujian
-- **Video 1:** [Video_1.mp4](docs/video/Video_1.mp4) (`7.92 MB`)
-- **Video 2:** [video_2.mp4](docs/video/video_2.mp4) (`5.25 MB`)
+- **Video 1 (Repositori):** [Video_1.mp4](docs/video/Video_1.mp4) (`7.92 MB`)
+- **Video 2 (Repositori):** [video_2.mp4](docs/video/video_2.mp4) (`5.25 MB`)
+
+Link alternatif untuk buka video (Google Drive):
+- **Video 1:** [Tonton Video 1](https://drive.google.com/file/d/1VrFd3wH1mHz3bdIVDm1-zwHeAl-QPsTZ/view?usp=sharing)
+- **Video 2:** [Tonton Video 2](https://drive.google.com/file/d/1ZpJEnlAsIgWvsmaFwU7ut1mFvz4ulhpM/view?usp=sharing)
+- **Video 3:** [Tonton Video 3](https://drive.google.com/file/d/1NoMg8kuOPEUcU17G5uuD8eFjVYpwiNCC/view?usp=sharing)
+
 
 ---
 
