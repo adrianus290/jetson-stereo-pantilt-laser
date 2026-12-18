@@ -49,7 +49,6 @@ jetson-stereo-pantilt-laser/
     └── videos/                # Video demonstrasi pengujian sistem
 ```
 
-> **Catatan Dependencies:** Proyek ini dijalankan di lingkungan NVIDIA Jetson Nano JetPack dengan sistem oprasi Ubuntu 18.04 dengan OpenCV & GStreamer bawaan JetPack. Daftar paket Python yang digunakan tercantum pada bagian [Spesifikasi Software](#3-spesifikasi-hardware--software) dan [Instalasi](#7-instalasi--cara-menjalankan-program).
 
 ---
 
@@ -133,8 +132,6 @@ flowchart LR
      - *Watchdog* Arduino Uno (`WATCHDOG_MS = 1500 ms`) tidak menerima perintah baru → servo kembali ke posisi tengah `(90°, 90°)` dan laser dimatikan (`LOW`).
 
 ### Dokumentasi Arsitektur
-> *(Tambahkan file gambar ke folder `docs/images/` agar tampil otomatis di GitHub)*
-
 | Diagram Arsitektur Sistem | Konfigurasi Mekanik Kamera & Pan-Tilt |
 | :---: | :---: |
 | ![Arsitektur Sistem](docs/images/arsitektur_sistem.png) |
@@ -160,12 +157,9 @@ Pada implementasi ini, kontrol PWM servo dan laser pointer ditangani oleh **Ardu
 > **Catatan:** Konstanta pin GPIO di `config.py` (`PAN_PIN = 32`, `TILT_PIN = 33`, `POINTER_PIN = 11`) merupakan konfigurasi cadangan mode GPIO, sedangkan kontrol aktif yang dijalankan `main.py` melalui `kinematics.py` adalah mode Serial ke Arduino Uno.
 
 ### Diagram Rangkaian
-> *(Simpan gambar skematik/diagram wiring Anda sebagai `docs/images/wiring_diagram.png`)*
-
 ![Diagram Wiring Sistem](docs/images/wiring_diagram.png)
 
 ---
-
 
 
 ### Parameter Transformasi Koordinat & Kompensasi Pointer (`config.py`)
@@ -241,7 +235,6 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 ---
 
 ### A. Tabel Hasil Pengujian Jarak, Pointing Error & Success Rate
-> *Isi tabel di bawah ini berdasarkan rekaman `results/pengujian_uas_log.csv` dan pengukuran mistar/meteran aktual pada permukaan target.*
 
 #### 1. Posisi Vertikal: ATAS
 | Jarak Aktual (cm) | Posisi Horizontal | Target | Rata-rata Estimasi Jarak (cm) | Error Absolut Jarak (cm) | Rata-rata Pointing Error (cm) | Waktu Respons (ms) | Success Rate (%) | Keterangan |
@@ -286,7 +279,6 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 ---
 
 ### C. Foto Hasil Pengujian (Jarak 30 cm, 60 cm, 100 cm × Kiri, Tengah, Kanan — Posisi Atas & Bawah)
-> *Letakkan foto-foto hasil pengujian ke dalam folder `docs/images/` dan sesuaikan nama filenya pada tabel di bawah ini agar langsung tampil di halaman GitHub.*
 
 #### Posisi Atas
 | Jarak | Samping Kiri | Tengah | Samping Kanan |
@@ -305,7 +297,6 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 ---
 
 ### D. Video Demonstrasi Pengujian
-> *Simpan file video di `docs/videos/` (jika ukuran file < 100 MB untuk GitHub) atau sematkan tautan Google Drive / YouTube.*
 
 - **Video Pengujian Lengkap (Jarak 30 cm, 60 cm, 100 cm — Kiri, Tengah, Kanan — Atas & Bawah, Perpindahan Target, & Safe State):**
   - File lokal repositori: [Video Demonstrasi Pengujian](docs/videos/demo_pengujian.mp4)
@@ -317,8 +308,8 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 
 | Nama / NIM | Tugas / Peran dalam Kelompok | Persentase Peran (%) |
 | :--- | :--- | :---: |
-| `Nama Anggota 1 / NIM` | Perancangan hardware, perakitan stereo camera & mekanik pan-tilt, wiring Arduino | `... %` |
-| `Nama Anggota 2 / NIM` | Kalibrasi stereo camera, estimasi disparity & depth (`calibrate_stereo.py`, `stereo_depth.py`) | `... %` |
-| `Nama Anggota 3 / NIM` | Deteksi target warna & integrasi sistem utama (`detector.py`, `main.py`, `config.py`) | `... %` |
-| `Nama Anggota 4 / NIM` | Kinematika sudut pan-tilt, kontrol servo & firmware safety (`kinematics.py`, `servo_arduino.ino`) | `... %` |
-| `Nama Anggota 5 / NIM` | Pengujian sistem, pengambilan data foto/video & penyusunan dokumentasi GitHub | `... %` |
+| `Adrianus / 2023071057` | Perancangan hardware, perakitan stereo camera & mekanik pan-tilt, wiring Arduino | `100 %` |
+| `Daniswara Apriliano / 2023071006` | Kalibrasi stereo camera, estimasi disparity & depth (`calibrate_stereo.py`, `stereo_depth.py`) | `100 %` |
+| `Hanna Auliya / 2023071063` | Deteksi target warna & integrasi sistem utama (`detector.py`, `main.py`, `config.py`) | `100 %` |
+| `Aldiman Chandra / 2023071015` | Kinematika sudut pan-tilt, kontrol servo & firmware safety (`kinematics.py`, `servo_arduino.ino`) | `100 %` |
+| ` Fadhil Atilla Deva Putra/ 2023071023` | Pengujian sistem, pengambilan data foto/video & penyusunan dokumentasi GitHub | `100 %` |
