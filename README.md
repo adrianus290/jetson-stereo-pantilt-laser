@@ -154,14 +154,12 @@ Pada implementasi ini, kontrol PWM servo dan laser pointer ditangani oleh **Ardu
 | **Power Supply 5V Eksternal** | VCC Servo Pan & Tilt + VCC Laser | Disarankan catu daya terpisah untuk arus servo |
 | **GND Bersama (Common Ground)** | GND Arduino ↔ GND Servo ↔ GND Laser ↔ GND PSU 5V | Wajib disatukan agar sinyal PWM stabil |
 
-> **Catatan:** Konstanta pin GPIO di `config.py` (`PAN_PIN = 32`, `TILT_PIN = 33`, `POINTER_PIN = 11`) merupakan konfigurasi cadangan mode GPIO, sedangkan kontrol aktif yang dijalankan `main.py` melalui `kinematics.py` adalah mode Serial ke Arduino Uno.
+
 
 ### Diagram Rangkaian
 ![Diagram Wiring Sistem](docs/images/wiring_diagram.png)
 
 ---
-
-
 ### Parameter Transformasi Koordinat & Kompensasi Pointer (`config.py`)
 | Parameter | Nilai | Fungsi |
 | :--- | :--- | :--- |
@@ -234,38 +232,31 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 
 ---
 
-### A. Tabel Hasil Pengujian Jarak, Pointing Error & Success Rate
+### A. Tabel Hasil Pengujian Berdasarkan Label Monitor (HUD)
 
-#### 1. Posisi Vertikal: ATAS
-| Jarak Aktual (cm) | Posisi Horizontal | Target | Rata-rata Estimasi Jarak (cm) | Error Absolut Jarak (cm) | Rata-rata Pointing Error (cm) | Waktu Respons (ms) | Success Rate (%) | Keterangan |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 30 | Kiri | - | - | - | - | - | - | - |
-| 30 | Tengah | - | - | - | - | - | - | - |
-| 30 | Kanan | - | - | - | - | - | - | - |
-| 60 | Kiri | - | - | - | - | - | - | - |
-| 60 | Tengah | - | - | - | - | - | - | - |
-| 60 | Kanan | - | - | - | - | - | - | - |
-| 100 | Kiri | - | - | - | - | - | - | - |
-| 100 | Tengah | - | - | - | - | - | - | - |
-| 100 | Kanan | - | - | - | - | - | - | - |
+#### 1. Posisi Horizontal (Jarak 30 cm, 60 cm, 100 cm × Kiri, Tengah, Kanan)
+| Jarak Aktual (cm) | Posisi Horizontal | File Foto | Target | Koordinat 3D `(X, Y, Z)` (m) | Estimasi Jarak (cm) | Error Absolut Jarak (cm) | Disparity (px) | Pan / Tilt (°) | Pointer | Waktu Respons (ms) | Status & Keterangan (Label Monitor) |
+| :---: | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 30 | Kiri | `kiri_30cm.jpeg` | `HIJAU` (`AUTO`) | `(-1.770, -0.574, 0.656)` | 131.3 | 101.3 | 93.7 | `110.0` / `94.6` | `ON` | 374.8 | `TRACKING (DEPTH INVALID)` — laser mengenai tengah target |
+| 30 | Tengah | `depan_30cm.jpeg` | `HIJAU` (`AUTO`) | `(-4.122, +0.030, 0.459)` | 91.8 | 61.8 | 133.9 | `85.1` / `94.2` | `ON` | 275.5 | `TRACKING & POINTING` — laser mengenai tengah target |
+| 30 | Kanan | `kanan_30cm.jpeg` | `HIJAU` (`AUTO`) | `(-5.661, +0.556, 0.500)` | 100.0 | 70.0 | 123.0 | `77.0` / `89.8` | `ON` | 288.2 | `TRACKING & POINTING` — laser mengenai tengah target |
+| 60 | Kiri | `kiri_60cm.jpeg` | `HIJAU` (`AUTO`) | `(-1.434, +0.716, 0.498)` | 99.7 | 39.7 | 123.4 | `107.8` / `89.2` | `ON` | 240.7 | `TRACKING (DEPTH INVALID)` — laser mengenai permukaan target |
+| 60 | Tengah | `depan_60cm.jpeg` | `HIJAU` (`AUTO`) | `(-3.148, +0.753, 0.402)` | 80.5 | 20.5 | 152.8 | `88.6` / `88.5` | `ON` | 367.1 | `TRACKING & POINTING` — laser mengenai area atas target |
+| 60 | Kanan | `kanan_60cm.jpeg` | `-` (`AUTO`) | `(-5.661, +0.556, 0.500)` *(last)* | 100.0 *(last)* | - | 123.0 | `77.2` / `90.8` | `ON` *(transisi)* | 288.2 | `SAFE_STATE (NO_TARGET)` — transisi saat target lepas deteksi |
+| 100 | Kiri | `kiri_100cm.jpeg` | `HIJAU` (`AUTO`) | `(-1.486, -0.624, 0.430)` | 86.0 | 14.0 | 143.0 | `105.2` / `101.7` | `ON` | 371.6 | `TRACKING & POINTING` — laser mengenai sisi kiri target |
+| 100 | Tengah | `depan_100cm.jpeg` | `HIJAU` (`AUTO`) | `(-3.048, -0.604, 0.438)` | 87.6 | 12.4 | 140.4 | `92.1` / `101.3` | `ON` | 392.5 | `TRACKING & POINTING` — laser mengenai tengah target |
+| 100 | Kanan | `kanan_100cm.jpeg` | `HIJAU` (`AUTO`) | `(-6.949, -0.722, 0.662)` | 132.4 | 32.4 | 92.9 | `80.0` / `101.2` | `ON` | 242.5 | `TRACKING (DEPTH INVALID)` — laser mengenai bagian bawah-tengah target |
 
-#### 2. Posisi Vertikal: BAWAH
-| Jarak Aktual (cm) | Posisi Horizontal | Target | Rata-rata Estimasi Jarak (cm) | Error Absolut Jarak (cm) | Rata-rata Pointing Error (cm) | Waktu Respons (ms) | Success Rate (%) | Keterangan |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 30 | Kiri | - | - | - | - | - | - | - |
-| 30 | Tengah | - | - | - | - | - | - | - |
-| 30 | Kanan | - | - | - | - | - | - | - |
-| 60 | Kiri | - | - | - | - | - | - | - |
-| 60 | Tengah | - | - | - | - | - | - | - |
-| 60 | Kanan | - | - | - | - | - | - | - |
-| 100 | Kiri | - | - | - | - | - | - | - |
-| 100 | Tengah | - | - | - | - | - | - | - |
-| 100 | Kanan | - | - | - | - | - | - | - |
+#### 2. Posisi Vertikal (Atas & Bawah)
+| Posisi Vertikal | File Foto | Target | Koordinat 3D `(X, Y, Z)` (m) | Estimasi Jarak (cm) | Disparity (px) | Pan / Tilt (°) | Pointer | Waktu Respons (ms) | Status & Keterangan (Label Monitor) |
+| :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| Atas | `atas.jpeg` | `HIJAU` (`AUTO`) | `(-1.434, +0.716, 0.498)` | 99.7 | 123.4 | `107.8` / `89.2` | `ON` | 240.7 | `TRACKING (DEPTH INVALID)` — posisi atas (`Tilt=89.2°`), laser mengenai target |
+| Bawah | `bawah.jpeg` | `HIJAU` (`AUTO`) | `(-7.667, -0.892, 0.767)` | 153.5 | 80.1 | `81.2` / `101.4` | `ON` | 288.0 | `TRACKING & POINTING` — posisi bawah (`Tilt=101.4°`), laser mengenai target |
 
-**Ringkasan Rata-rata Pengukuran:**
-- Rata-rata Error Estimasi Jarak (30 cm / 60 cm / 100 cm): `- cm / - cm / - cm`
-- Rata-rata Pointing Error Keseluruhan: `- cm`
-- Success Rate Keseluruhan: `- %` *(Target UAS: >= 80%)*
+**Ringkasan Rata-rata Pengukuran (dari Label Monitor):**
+- Rata-rata Error Estimasi Jarak (30 cm / 60 cm / 100 cm): `77.7 cm / 30.1 cm / 19.6 cm`
+- Rata-rata Waktu Respons (`Resp`): `308.2 ms` (`240.7 ms – 392.5 ms`)
+- Pengamatan Pointing: Pada seluruh foto status *tracking*, titik laser merah terlihat jatuh mengenai area target hijau; saat target tidak terdeteksi pada `kanan_60cm.jpeg`, sistem langsung masuk ke `SAFE_STATE (NO_TARGET)`.
 
 ---
 
@@ -278,29 +269,25 @@ Pengujian sistem dilakukan secara otomatis tanpa intervensi manual dengan varias
 
 ---
 
-### C. Foto Hasil Pengujian (Jarak 30 cm, 60 cm, 100 cm × Kiri, Tengah, Kanan — Posisi Atas & Bawah)
+### C. Foto Hasil Pengujian
 
-#### Posisi Atas
-| Jarak | Samping Kiri | Tengah | Samping Kanan |
+#### 1. Jarak 30 cm, 60 cm, 100 cm (Samping Kiri, Tengah/Depan, Samping Kanan)
+| Jarak | Samping Kiri | Tengah (Depan) | Samping Kanan |
 | :---: | :---: | :---: | :---: |
-| **30 cm** | ![30cm Kiri Atas](docs/images/30cm_kiri_atas.jpg) | ![30cm Tengah Atas](docs/images/30cm_tengah_atas.jpg) | ![30cm Kanan Atas](docs/images/30cm_kanan_atas.jpg) |
-| **60 cm** | ![60cm Kiri Atas](docs/images/60cm_kiri_atas.jpg) | ![60cm Tengah Atas](docs/images/60cm_tengah_atas.jpg) | ![60cm Kanan Atas](docs/images/60cm_kanan_atas.jpg) |
-| **100 cm** | ![100cm Kiri Atas](docs/images/100cm_kiri_atas.jpg) | ![100cm Tengah Atas](docs/images/100cm_tengah_atas.jpg) | ![100cm Kanan Atas](docs/images/100cm_kanan_atas.jpg) |
+| **30 cm** | ![Kiri 30 cm](docs/image/kiri_30cm.jpeg) | ![Depan 30 cm](docs/image/depan_30cm.jpeg) | ![Kanan 30 cm](docs/image/kanan_30cm.jpeg) |
+| **60 cm** | ![Kiri 60 cm](docs/image/kiri_60cm.jpeg) | ![Depan 60 cm](docs/image/depan_60cm.jpeg) | ![Kanan 60 cm](docs/image/kanan_60cm.jpeg) |
+| **100 cm** | ![Kiri 100 cm](docs/image/kiri_100cm.jpeg) | ![Depan 100 cm](docs/image/depan_100cm.jpeg) | ![Kanan 100 cm](docs/image/kanan_100cm.jpeg) |
 
-#### Posisi Bawah
-| Jarak | Samping Kiri | Tengah | Samping Kanan |
-| :---: | :---: | :---: | :---: |
-| **30 cm** | ![30cm Kiri Bawah](docs/images/30cm_kiri_bawah.jpg) | ![30cm Tengah Bawah](docs/images/30cm_tengah_bawah.jpg) | ![30cm Kanan Bawah](docs/images/30cm_kanan_bawah.jpg) |
-| **60 cm** | ![60cm Kiri Bawah](docs/images/60cm_kiri_bawah.jpg) | ![60cm Tengah Bawah](docs/images/60cm_tengah_bawah.jpg) | ![60cm Kanan Bawah](docs/images/60cm_kanan_bawah.jpg) |
-| **100 cm** | ![100cm Kiri Bawah](docs/images/100cm_kiri_bawah.jpg) | ![100cm Tengah Bawah](docs/images/100cm_tengah_bawah.jpg) | ![100cm Kanan Bawah](docs/images/100cm_kanan_bawah.jpg) |
+#### 2. Posisi Vertikal (Atas & Bawah)
+| Posisi Atas | Posisi Bawah |
+| :---: | :---: |
+| ![Posisi Atas](docs/image/atas.jpeg) | ![Posisi Bawah](docs/image/bawah.jpeg) |
 
 ---
 
 ### D. Video Demonstrasi Pengujian
-
-- **Video Pengujian Lengkap (Jarak 30 cm, 60 cm, 100 cm — Kiri, Tengah, Kanan — Atas & Bawah, Perpindahan Target, & Safe State):**
-  - File lokal repositori: [Video Demonstrasi Pengujian](docs/videos/demo_pengujian.mp4)
-  - Tautan eksternal *(opsional)*: `[Link Video Google Drive / YouTube]`
+- **Video 1:** [Video_1.mp4](docs/video/Video_1.mp4) (`7.92 MB`)
+- **Video 2:** [video_2.mp4](docs/video/video_2.mp4) (`5.25 MB`)
 
 ---
 
