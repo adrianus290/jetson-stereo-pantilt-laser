@@ -132,11 +132,10 @@ flowchart LR
      - *Watchdog* Arduino Uno (`WATCHDOG_MS = 1500 ms`) tidak menerima perintah baru → servo kembali ke posisi tengah `(90°, 90°)` dan laser dimatikan (`LOW`).
 
 ### Dokumentasi Arsitektur Fisik Jetson nano
-| Diagram Arsitektur Sistem | Konfigurasi Mekanik Kamera & Pan-Tilt |
-| :---: | :---: |
-| ![Arsitektur Sistem](docs/image/foto arsitektur jetson_1.jpeg) |
-| ![Arsitektur Sistem](docs/image/foto arsitektur jetson_2.jpeg) |
-| ![Arsitektur Sistem](docs/image/foto arsitektur jetson_3.jpeg) |
+
+| (jetson-stereo-pantilt-laser\docs\image\foto arsitektur jetson_1.jpeg) |
+| (jetson-stereo-pantilt-laser\docs\image\foto arsitektur jetson_2.jpeg)  |
+| (jetson-stereo-pantilt-laser\docs\image\foto arsitektur jetson_3.jpeg) |
 
 ---
 
